@@ -1,0 +1,146 @@
+﻿
+> portfolio@0.1.0 lint
+> eslint
+
+
+C:\Users\muham\Desktop\portfolio\src\actions\blog.ts
+  162:22  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\muham\Desktop\portfolio\src\actions\services.ts
+  101:22  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\muham\Desktop\portfolio\src\actions\settings.ts
+  46:43  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  67:43  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\muham\Desktop\portfolio\src\app\[locale]\admin\projects\page.tsx
+  10:13  warning  'locale' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\muham\Desktop\portfolio\src\components\3d-scene.tsx
+  148:9  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\muham\Desktop\portfolio\src\components\3d-scene.tsx:148:9
+  146 |
+  147 |     useEffect(() => {
+> 148 |         setMounted(true);
+      |         ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  149 |     }, []);
+  150 |
+  151 |     if (!mounted) return null;  react-hooks/set-state-in-effect
+
+C:\Users\muham\Desktop\portfolio\src\components\admin\blog-table.tsx
+  25:47  warning  'FileText' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\muham\Desktop\portfolio\src\components\admin\projects-table.tsx
+  73:37  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\muham\Desktop\portfolio\src\components\admin\service-form.tsx
+  144:91  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  144:96  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+C:\Users\muham\Desktop\portfolio\src\components\admin\settings-form.tsx
+  34:39  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\muham\Desktop\portfolio\src\components\contact-form.tsx
+   51:48  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  128:58  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+C:\Users\muham\Desktop\portfolio\src\components\particle-system.tsx
+  14:5   error  Definition for rule 'react-compiler/react-compiler' was not found                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   react-compiler/react-compiler
+  20:24  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+C:\Users\muham\Desktop\portfolio\src\components\particle-system.tsx:20:24
+  18 |         for (let i = 0; i < particlesCount; i++) {
+  19 |             const i3 = i * 3;
+> 20 |             pos[i3] = (random() - 0.5) * 10;
+     |                        ^^^^^^^^ Cannot call impure function
+  21 |             pos[i3 + 1] = (random() - 0.5) * 10;
+  22 |             pos[i3 + 2] = (random() - 0.5) * 10;
+  23 |         }  react-hooks/purity
+  21:28  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+C:\Users\muham\Desktop\portfolio\src\components\particle-system.tsx:21:28
+  19 |             const i3 = i * 3;
+  20 |             pos[i3] = (random() - 0.5) * 10;
+> 21 |             pos[i3 + 1] = (random() - 0.5) * 10;
+     |                            ^^^^^^^^ Cannot call impure function
+  22 |             pos[i3 + 2] = (random() - 0.5) * 10;
+  23 |         }
+  24 |         return pos;                             react-hooks/purity
+  22:28  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+C:\Users\muham\Desktop\portfolio\src\components\particle-system.tsx:22:28
+  20 |             pos[i3] = (random() - 0.5) * 10;
+  21 |             pos[i3 + 1] = (random() - 0.5) * 10;
+> 22 |             pos[i3 + 2] = (random() - 0.5) * 10;
+     |                            ^^^^^^^^ Cannot call impure function
+  23 |         }
+  24 |         return pos;
+  25 |     }, [particlesCount]);                                 react-hooks/purity
+
+C:\Users\muham\Desktop\portfolio\src\components\performance-security.tsx
+   30:28  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+   70:35  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+C:\Users\muham\Desktop\portfolio\src\components\performance-security.tsx:70:35
+  68 |
+  69 |             // Random opacity for depth effect
+> 70 |             const opacity = 0.3 + Math.random() * 0.5;
+     |                                   ^^^^^^^^^^^^^ Cannot call impure function
+  71 |
+  72 |             temp.push({ pos: new THREE.Vector3(x, y, z), opacity });
+  73 |         }                                                                                                                                                                                                                                                                                          react-hooks/purity
+  102:9   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\muham\Desktop\portfolio\src\components\performance-security.tsx:102:9
+  100 |
+  101 |     useEffect(() => {
+> 102 |         setMounted(true);
+      |         ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  103 |     }, []);
+  104 |
+  105 |     if (!mounted) return null;  react-hooks/set-state-in-effect
+
+C:\Users\muham\Desktop\portfolio\src\components\project-card.tsx
+  16:21  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\muham\Desktop\portfolio\src\components\theme-toggler.tsx
+  14:9  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\muham\Desktop\portfolio\src\components\theme-toggler.tsx:14:9
+  12 |     // Avoid hydration mismatch
+  13 |     useEffect(() => {
+> 14 |         setMounted(true);
+     |         ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  15 |     }, []);
+  16 |
+  17 |     if (!mounted) {  react-hooks/set-state-in-effect
+
+Γ£û 22 problems (18 errors, 4 warnings)
+
